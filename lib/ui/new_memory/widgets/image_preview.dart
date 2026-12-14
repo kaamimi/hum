@@ -1,0 +1,42 @@
+import 'dart:io';
+
+import 'package:material_ui/material_ui.dart';
+
+class ImagePreview extends StatelessWidget {
+  final File? image;
+  final VoidCallback? onRemove;
+
+  const ImagePreview({super.key, required this.image, this.onRemove});
+
+  @override
+  Widget build(BuildContext context) {
+    if (image == null) return const SizedBox.shrink();
+
+    return Align(
+      alignment: Alignment.center,
+      child: Stack(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Image.file(image!),
+          ),
+          Positioned(
+            bottom: 8,
+            right: 8,
+            child: GestureDetector(
+              onTap: onRemove,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.black54,
+                  shape: BoxShape.circle,
+                ),
+                padding: const EdgeInsets.all(4),
+                child: Icon(Icons.close_rounded, size: 16, color: Colors.white),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
